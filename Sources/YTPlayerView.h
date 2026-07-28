@@ -157,6 +157,9 @@ typedef void (^YTPlaybackQualityCompletionHandler)(YTPlaybackQuality result,
 /** A delegate to be notified on playback events. */
 @property(nonatomic, weak, nullable) id<YTPlayerViewDelegate> delegate;
 
+/** A block invoked to customize the WKWebViewConfiguration before the underlying web view is created. */
+@property (nonatomic, copy, nullable) void (^webViewConfigurationCustomizer)(WKWebViewConfiguration * _Nonnull configuration);
+
 /**
  * This method loads the player with the given video ID.
  * This is a convenience method for calling YTPlayerView::loadPlayerWithVideoId:withPlayerVars:
