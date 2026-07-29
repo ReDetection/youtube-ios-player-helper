@@ -161,6 +161,13 @@ typedef void (^YTPlaybackQualityCompletionHandler)(YTPlaybackQuality result,
 @property (nonatomic, copy, nullable) void (^webViewConfigurationCustomizer)(WKWebViewConfiguration * _Nonnull configuration);
 
 /**
+ * A block invoked for non-main-frame navigation actions so the embedder can inspect the
+ * request and capture the subframe's WKFrameInfo (e.g. the YouTube player iframe) for
+ * later use with -evaluateJavaScript:inFrame:inContentWorld:completionHandler:.
+ */
+@property (nonatomic, copy, nullable) void (^subframeNavigationObserver)(WKNavigationAction * _Nonnull navigationAction);
+
+/**
  * This method loads the player with the given video ID.
  * This is a convenience method for calling YTPlayerView::loadPlayerWithVideoId:withPlayerVars:
  * without player variables.

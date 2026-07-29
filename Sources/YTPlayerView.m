@@ -517,6 +517,9 @@ NSString static *const kYTPlayerSyndicationRegexPattern = @"^https://tpc.googles
 - (void)webView:(WKWebView *)webView
 decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction
 decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+  if (self.subframeNavigationObserver && navigationAction.targetFrame && !navigationAction.targetFrame.isMainFrame) {
+    self.subframeNavigationObserver(navigationAction);
+  }
   NSURLRequest *request = navigationAction.request;
   if ([request.URL.scheme isEqual:@"ytplayer"]) {
     [self notifyDelegateOfYouTubeCallbackUrl:request.URL];
