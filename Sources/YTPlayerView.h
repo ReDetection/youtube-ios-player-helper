@@ -168,6 +168,24 @@ typedef void (^YTPlaybackQualityCompletionHandler)(YTPlaybackQuality result,
 @property (nonatomic, copy, nullable) void (^subframeNavigationObserver)(WKNavigationAction * _Nonnull navigationAction);
 
 /**
+ * A block invoked when the embedded page requests a new window (window.open / target="_blank").
+ * When set, it owns popup policy entirely: return a WKWebView created with the given
+ * configuration to host the popup in-app, or nil to cancel it — the stock open-in-Safari
+ * fallback is skipped either way. When nil, stock behavior applies.
+ */
+@property (nonatomic, copy, nullable) WKWebView * _Nullable (^popupHandler)(
+    WKWebViewConfiguration * _Nonnull configuration,
+    WKNavigationAction * _Nonnull navigationAction,
+    WKWindowFeatures * _Nonnull windowFeatures);
+
+/**
+ * A block invoked before the player opens an external URL in the browser (a navigation that is
+ * neither the embed nor another whitelisted player URL). Return YES to suppress the browser
+ * open; the in-webview navigation is cancelled either way. When nil, stock behavior applies.
+ */
+@property (nonatomic, copy, nullable) BOOL (^externalBrowserInterceptor)(NSURL * _Nonnull url);
+
+/**
  * This method loads the player with the given video ID.
  * This is a convenience method for calling YTPlayerView::loadPlayerWithVideoId:withPlayerVars:
  * without player variables.

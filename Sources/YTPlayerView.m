@@ -549,6 +549,9 @@ decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
 createWebViewWithConfiguration:(WKWebViewConfiguration *)configuration
    forNavigationAction:(WKNavigationAction *)navigationAction
         windowFeatures:(WKWindowFeatures *)windowFeatures {
+  if (self.popupHandler) {
+    return self.popupHandler(configuration, navigationAction, windowFeatures);
+  }
   // Handle navigation actions initiated by Javascript.
   [[UIApplication sharedApplication] openURL:navigationAction.request.URL
                                      options:@{}
@@ -696,6 +699,9 @@ createWebViewWithConfiguration:(WKWebViewConfiguration *)configuration
   if (ytMatch || adMatch || oauthMatch || staticProxyMatch || syndicationMatch) {
     return YES;
   } else {
+    if (self.externalBrowserInterceptor && self.externalBrowserInterceptor(url)) {
+      return NO;
+    }
     [[UIApplication sharedApplication] openURL:url
                                        options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO}
                              completionHandler:nil];
