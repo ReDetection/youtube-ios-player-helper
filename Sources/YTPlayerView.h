@@ -186,6 +186,13 @@ typedef void (^YTPlaybackQualityCompletionHandler)(YTPlaybackQuality result,
 @property (nonatomic, copy, nullable) BOOL (^externalBrowserInterceptor)(NSURL * _Nonnull url);
 
 /**
+ * The origin of the page hosting the player iframe, used as the embed HTML's baseURL and the
+ * "origin" player var. Defaults to a bundle-id-derived http URL; set before loading to host
+ * the player under a different origin (e.g. an https one, so the page is a secure context).
+ */
+@property (nonatomic, null_resettable) NSURL *originURL;
+
+/**
  * This method loads the player with the given video ID.
  * This is a convenience method for calling YTPlayerView::loadPlayerWithVideoId:withPlayerVars:
  * without player variables.

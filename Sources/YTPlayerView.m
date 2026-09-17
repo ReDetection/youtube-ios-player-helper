@@ -64,7 +64,6 @@ NSString static *const kYTPlayerSyndicationRegexPattern = @"^https://tpc.googles
 
 @interface YTPlayerView() <WKNavigationDelegate, WKUIDelegate>
 
-@property (nonatomic) NSURL *originURL;
 @property (nonatomic, weak) UIView *initialLoadingView;
 
 @end
